@@ -1,42 +1,427 @@
+
 # IT Asset Management API
+
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
+![C#](https://img.shields.io/badge/C%23-Programming-239120)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927)
+![REST API](https://img.shields.io/badge/REST-API-009688)
+![Swagger](https://img.shields.io/badge/Swagger-OpenAPI-85EA2D)
 
 ## Project Overview
 
-A personal portfolio project focused on developing a RESTful API for managing IT assets, employees and software licenses.
+IT Asset Management API is a portfolio project that combines backend development, relational database management, data analytics and Business Intelligence.
 
-The goal is to demonstrate practical skills in software development, database design, API development and system integration.
+The solution provides a centralized RESTful API for managing organizational IT assets, monitoring equipment status, analyzing procurement costs and generating key performance indicators (KPIs).
 
-## Technologies
+The project demonstrates how operational data can be transformed into structured, actionable information to support data-driven decision-making.
 
-- C#
-- ASP.NET Core Web API
-- SQL Server
-- Entity Framework Core
-- Swagger / OpenAPI
-- Git & GitHub
+## Business Problem
 
-## Planned Features
+Organizations manage a wide range of IT equipment, including laptops, monitors, servers, smartphones and networking devices.
 
-- Register and manage IT assets
-- Assign equipment to employees
-- Track software licenses
-- Monitor asset status and lifecycle
-- Perform CRUD operations
-- Store and retrieve data using a relational database
+Without a centralized asset management solution, organizations may experience challenges such as:
 
-## Project Objectives
+- Limited visibility into available IT equipment
+- Inconsistent or duplicated asset information
+- Difficulty monitoring equipment utilization
+- Limited insight into maintenance requirements
+- Insufficient visibility into procurement costs
+- Inefficient data-driven decision-making
 
-- Develop a structured RESTful API
-- Design a relational database
-- Implement reliable data flows
-- Apply software development best practices
+This project addresses these challenges through a structured API with integrated data validation, database management and analytical capabilities.
+
+## Key Features
+
+### Asset Management
+
+- Register new IT assets
+- Retrieve individual assets by ID
+- Update existing asset information
+- Delete assets
+- Search by asset name or serial number
+- Filter by category, manufacturer and status
+- Combine multiple search filters
+
+### Data Quality and Validation
+
+- Required field validation
+- Unique serial number enforcement
+- Duplicate prevention at application and database level
+- Purchase price validation
+- Controlled asset status values
+- Appropriate HTTP response codes
+- Structured validation error responses
+
+### Business Intelligence and Analytics
+
+- Total asset count
+- Total purchase value
+- Average purchase price
+- Equipment utilization rate
+- Maintenance rate
+- Asset status distribution
+- Category-level analysis
+- Manufacturer-level analysis
+- Annual procurement analysis
+
+### API Documentation
+
+- Interactive Swagger UI
+- OpenAPI specification
+- Documented API endpoints
+- Request parameter descriptions
+- HTTP response code documentation
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| C# | Backend programming |
+| .NET 8 | Application framework |
+| ASP.NET Core Web API | REST API development |
+| SQL Server | Relational database |
+| Entity Framework Core | Object-relational mapping |
+| LINQ | Data querying and aggregation |
+| Swagger / OpenAPI | API documentation and testing |
+| JSON | Data exchange |
+| Git | Version control |
+| GitHub | Source code management |
+| Power BI | Planned reporting and visualization |
+
+## System Architecture
+
+The application follows a layered structure that separates API endpoints, application models and database access.
+
+```mermaid
+flowchart TD
+    A[Swagger UI / API Client] --> B[ASP.NET Core REST API]
+    B --> C[Assets Controller]
+    C --> D[Validation and Business Logic]
+    D --> E[Entity Framework Core]
+    E --> F[(SQL Server Database)]
+    C --> G[Statistical Endpoints]
+    G -. Planned Integration .-> H[Power BI Dashboard]
+```
+
+The API communicates with SQL Server through Entity Framework Core.
+
+Data is retrieved, filtered and aggregated using LINQ before being returned as structured JSON responses.
+
+The analytical endpoints are designed to support future integration with reporting and visualization tools.
+
+## Project Structure
+
+```text
+it-asset-management-api/
+|
+|-- ITAssetManagementAPI/
+|   |-- Controllers/
+|   |   |-- AssetsController.cs
+|   |
+|   |-- Data/
+|   |   |-- AssetDbContext.cs
+|   |   |-- DataSeeder.cs
+|   |
+|   |-- Models/
+|   |   |-- Asset.cs
+|   |
+|   |-- Migrations/
+|   |-- Properties/
+|   |-- Program.cs
+|   |-- appsettings.json
+|   |-- appsettings.Development.json
+|   |-- ITAssetManagementAPI.csproj
+|   |-- ITAssetManagementAPI.http
+|
+|-- .gitignore
+|-- README.md
+```
+
+## Database Model
+
+The application uses a relational SQL Server database to store and manage IT asset information.
+
+| Field | Data Type | Description |
+|---|---|---|
+| Id | Integer | Primary key |
+| Name | String | Asset name |
+| Category | String | Equipment category |
+| SerialNumber | String | Unique asset identifier |
+| Manufacturer | String | Equipment manufacturer |
+| Status | String | Current asset status |
+| PurchaseDate | DateTime | Date of purchase |
+| PurchasePrice | Decimal | Original purchase price |
+
+The database includes a unique index on the serial number to maintain data integrity and prevent duplicate asset registrations.
+
+### Asset Status Values
+
+| Status | Description |
+|---|---|
+| Available | Equipment available for use |
+| In Use | Equipment currently in use |
+| Maintenance | Equipment undergoing maintenance |
+| Retired | Equipment removed from active use |
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/Assets` | Retrieve, search and filter assets |
+| POST | `/api/Assets` | Register a new asset |
+| GET | `/api/Assets/{id}` | Retrieve a specific asset |
+| PUT | `/api/Assets/{id}` | Update an existing asset |
+| DELETE | `/api/Assets/{id}` | Delete an asset |
+| GET | `/api/Assets/statistics` | Retrieve overall KPIs |
+| GET | `/api/Assets/statistics/categories` | Retrieve category statistics |
+| GET | `/api/Assets/statistics/manufacturers` | Retrieve manufacturer statistics |
+| GET | `/api/Assets/statistics/purchases` | Retrieve annual purchase statistics |
+
+### Example: Search and Filtering
+
+Retrieve available Dell laptops:
+
+```http
+GET /api/Assets?category=Laptop&manufacturer=Dell&status=Available
+```
+
+Search for an asset by name or serial number:
+
+```http
+GET /api/Assets?search=Dell
+```
+
+### Example: Register an Asset
+
+```http
+POST /api/Assets
+Content-Type: application/json
+```
+
+```json
+{
+  "name": "Dell Latitude 5440",
+  "category": "Laptop",
+  "serialNumber": "EXAMPLE-001",
+  "manufacturer": "Dell",
+  "status": "Available",
+  "purchaseDate": "2026-01-15",
+  "purchasePrice": 12500
+}
+```
+
+### HTTP Response Codes
+
+| Status Code | Description |
+|---|---|
+| 200 OK | Request completed successfully |
+| 201 Created | Asset successfully registered |
+| 204 No Content | Asset successfully deleted |
+| 400 Bad Request | Invalid input |
+| 404 Not Found | Requested asset does not exist |
+| 409 Conflict | Duplicate serial number |
+
+## Business Intelligence Capabilities
+
+The API includes dedicated analytical endpoints that transform operational asset data into aggregated business metrics.
+
+### KPI Definitions
+
+| KPI | Calculation |
+|---|---|
+| Total Assets | Number of registered assets |
+| Total Purchase Value | Sum of original purchase prices |
+| Average Purchase Price | Average original purchase price |
+| Utilization Rate | Assets in use / Total assets × 100 |
+| Maintenance Rate | Assets under maintenance / Total assets × 100 |
+| Available Assets | Number of assets with Available status |
+| Retired Assets | Number of assets with Retired status |
+
+### Example Statistics Response
+
+The following response was generated during local testing using demonstration data.
+
+```json
+{
+  "totalAssets": 101,
+  "totalPurchaseValue": 1798409,
+  "availableAssets": 29,
+  "assetsInUse": 55,
+  "maintenanceAssets": 12,
+  "retiredAssets": 5,
+  "utilizationRate": 54.46,
+  "maintenanceRate": 11.88,
+  "averagePurchasePrice": 17806.03
+}
+```
+
+### Business Value
+
+These analytical capabilities can support:
+
+- IT inventory planning
+- Equipment utilization monitoring
+- Procurement and budget planning
+- Maintenance monitoring
+- Manufacturer and category comparisons
+- Asset lifecycle management
+- Management reporting
+
+Purchase statistics represent original purchase costs for currently registered assets, rather than depreciated asset values or complete historical expenditure.
+
+## Getting Started
+
+### Prerequisites
+
+- Windows
+- .NET 8 SDK
+- SQL Server Express LocalDB
+- Entity Framework Core CLI tools
+- Git
+- Visual Studio or Visual Studio Code
+
+### 1. Clone the Repository
+
+Clone the GitHub repository and navigate to the project directory:
+
+```bash
+git clone https://github.com/miriamkce/it-asset-management-api.git
+cd it-asset-management-api
+cd ITAssetManagementAPI
+```
+
+### 2. Restore Dependencies
+
+```bash
+dotnet restore
+```
+
+### 3. Install Entity Framework Core CLI Tools
+
+If the EF Core CLI tools are not already installed:
+
+```bash
+dotnet tool install --global dotnet-ef --version "8.0.*"
+```
+
+### 4. Configure the Database
+
+The default configuration uses SQL Server LocalDB with Windows authentication.
+
+The connection string is configured in `appsettings.json`.
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=ITAssetManagementDB;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
+```
+
+### 5. Apply Database Migrations
+
+```bash
+dotnet ef database update
+```
+
+This creates the database structure using the included Entity Framework Core migrations.
+
+### 6. Generate Demonstration Data (Optional)
+
+```bash
+dotnet run -- --SeedDemoData=true
+```
+
+The application includes an optional data seeder that generates 100 synthetic IT assets across multiple categories, manufacturers, purchase dates and equipment statuses.
+
+Existing demonstration serial numbers are checked to prevent duplicate registrations during repeated sequential runs.
+
+Demo data generation is disabled by default.
+
+### 7. Run the Application
+
+If demonstration data generation is not required, start the API normally:
+
+```bash
+dotnet run
+```
+
+### 8. Open Swagger UI
+
+Navigate to:
+
+```text
+http://localhost:5140/swagger/index.html
+```
+
+The interactive Swagger interface allows users to explore and test all available API endpoints.
+
+## Testing and Validation
+
+The API has been manually tested locally using Swagger UI.
+
+Testing includes:
+
+- Asset registration
+- Asset retrieval
+- Asset updates
+- Asset deletion
+- Duplicate serial number prevention
+- Invalid purchase price validation
+- Invalid status validation
+- Search and filtering
+- Statistical endpoint verification
+- Repeated demonstration data generation
+
+The application has also been successfully built locally without compilation errors.
+
+## Security and Development Scope
+
+This project is intended for local development and portfolio demonstration.
+
+- Database access uses Windows authentication.
+- No database passwords are stored in the default configuration.
+- Generated build files and local database files are excluded through Git ignore rules.
+- Swagger is enabled in the development environment.
+- Demonstration data generation is restricted to the development environment.
+
+Authentication and authorization are not currently implemented.
+
+Additional security controls would be required before deploying the application to a public production environment.
+
+## Future Improvements
+
+- Power BI dashboard integration
+- Interactive asset management dashboard
+- Employee and department management
+- Equipment assignment tracking
+- Software license management
+- Authentication and role-based authorization
+- Automated unit and integration testing
+- Asset depreciation analysis
+- Predictive maintenance capabilities
+- Cloud deployment
 
 ## Project Status
 
-🚧 Currently in development.
+Backend development: Implemented and manually tested.
+
+Database integration: Implemented.
+
+API documentation: Implemented.
+
+Business Intelligence endpoints: Implemented.
+
+Power BI integration: Planned.
 
 ## Author
 
-Miriam Kuce
+**Miriam Kuce**
+
 Business Intelligence Graduate
+
+Interested in Business Intelligence, data analytics, software development, system integration and technology-driven innovation.
+
+This project was developed to demonstrate practical technical skills and the ability to connect software engineering with data-driven business solutions.
+
 

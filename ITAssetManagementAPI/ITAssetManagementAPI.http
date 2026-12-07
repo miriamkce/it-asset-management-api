@@ -1,0 +1,13 @@
+@ITAssetManagementAPI_HostAddress = http://localhost:5140
+
+### Get all assets
+GET {{ITAssetManagementAPI_HostAddress}}/api/Assets
+Accept: application/json
+
+###
+
+### Get asset by ID
+GET {{ITAssetManagementAPI_HostAddress}}/api/Assets/2
+Accept: application/json
+
+###
