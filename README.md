@@ -1,4 +1,3 @@
-
 # IT Asset Management API
 
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
@@ -14,6 +13,39 @@ IT Asset Management API is a portfolio project that combines backend development
 The solution provides a centralized RESTful API for managing organizational IT assets, monitoring equipment status, analyzing procurement costs and generating key performance indicators (KPIs).
 
 The project demonstrates how operational data can be transformed into structured, actionable information to support data-driven decision-making.
+
+## Power BI Dashboards
+
+Two interactive Power BI dashboards were developed using synthetic demonstration data.
+
+### Asset Overview & Financial Analytics
+
+This dashboard provides a centralized overview of:
+
+- Total registered IT assets
+- Equipment utilization and availability
+- Asset status distribution
+- Total and average purchase costs
+- Procurement trends over time
+- Category and manufacturer analysis
+- Interactive filtering
+
+![Asset Overview](asset-overview.png)
+
+### Asset Lifecycle & Maintenance
+
+This dashboard focuses on:
+
+- Asset age distribution
+- Maintenance requirements
+- Maintenance rate
+- Retired equipment
+- Detailed asset inventory
+- Conditional formatting based on asset status
+
+![Asset Lifecycle and Maintenance](asset-lifecycle-maintenance.png)
+
+Both dashboards demonstrate how operational IT asset data can be transformed into actionable business insights using Power BI, Power Query, DAX and interactive data visualizations.
 
 ## Business Problem
 
