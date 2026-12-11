@@ -120,11 +120,13 @@ This project addresses these challenges through a structured API with integrated
 | JSON | Data exchange |
 | Git | Version control |
 | GitHub | Source code management |
-| Power BI | Planned reporting and visualization |
+| Power BI | Interactive dashboards and business analytics |
+| DAX | KPI calculations and analytical measures |
+| Power Query | Data transformation and preparation |
 
 ## System Architecture
 
-The application follows a layered structure that separates API endpoints, application models and database access.
+The project follows an end-to-end architecture that combines backend development, relational database management, REST API integration and Business Intelligence.
 
 ```mermaid
 flowchart TD
@@ -132,16 +134,30 @@ flowchart TD
     B --> C[Assets Controller]
     C --> D[Validation and Business Logic]
     D --> E[Entity Framework Core]
-    E --> F[(SQL Server Database)]
+    E <--> F[(SQL Server Database)]
     C --> G[Statistical Endpoints]
-    G -. Planned Integration .-> H[Power BI Dashboard]
+    C --> H[GET /api/Assets - JSON Response]
+    H --> I[Power Query]
+    I --> J[Power BI Data Model]
+    J --> K[DAX Measures and KPIs]
+    K --> L[Interactive Power BI Dashboards]
+    L --> M[Asset Overview and Financial Analytics]
+    L --> N[Asset Lifecycle and Maintenance]
 ```
 
 The API communicates with SQL Server through Entity Framework Core.
 
 Data is retrieved, filtered and aggregated using LINQ before being returned as structured JSON responses.
 
-The analytical endpoints are designed to support future integration with reporting and visualization tools.
+Power BI connects directly to the REST API through the following endpoint:
+
+`http://localhost:5140/api/Assets`
+
+Power Query retrieves and transforms the JSON data into a structured tabular format. DAX measures are used to calculate business metrics and KPIs, which are presented through interactive Power BI dashboards.
+
+This architecture demonstrates how operational data can be transformed into actionable business insights through API integration, data transformation, analytical calculations and visualization.
+
+The integration runs in a local development environment. The API must be running when refreshing data in Power BI.
 
 ## Project Structure
 
@@ -167,6 +183,8 @@ it-asset-management-api/
 |   |-- ITAssetManagementAPI.csproj
 |   |-- ITAssetManagementAPI.http
 |
+|-- asset-overview.png
+|-- asset-lifecycle-maintenance.png
 |-- .gitignore
 |-- README.md
 ```
@@ -425,8 +443,9 @@ Additional security controls would be required before deploying the application 
 
 ## Future Improvements
 
-- Power BI dashboard integration
-- Interactive asset management dashboard
+- Automated Power BI data refresh
+- Advanced asset lifecycle analytics
+- Drill-through reporting and detailed asset analysis
 - Employee and department management
 - Equipment assignment tracking
 - Software license management
@@ -438,15 +457,17 @@ Additional security controls would be required before deploying the application 
 
 ## Project Status
 
-Backend development: Implemented and manually tested.
+- Backend development: Implemented and manually tested.
+- Database integration: Implemented.
+- API documentation: Implemented.
+- Business Intelligence endpoints: Implemented.
+- REST API integration with Power BI: Implemented.
+- Data transformation using Power Query: Implemented.
+- DAX measures and KPI calculations: Implemented.
+- Financial analytics and reporting: Implemented.
+- Asset lifecycle and maintenance reporting: Implemented.
 
-Database integration: Implemented.
-
-API documentation: Implemented.
-
-Business Intelligence endpoints: Implemented.
-
-Power BI integration: Planned.
+The current version is a functional end-to-end portfolio solution combining backend development, database management, API integration and Business Intelligence in a local development environment.
 
 ## Author
 
