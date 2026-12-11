@@ -5,6 +5,8 @@
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927)
 ![REST API](https://img.shields.io/badge/REST-API-009688)
 ![Swagger](https://img.shields.io/badge/Swagger-OpenAPI-85EA2D)
+![Power BI](https://img.shields.io/badge/Power%20BI-Analytics-F2C811)
+![DAX](https://img.shields.io/badge/DAX-Analytics-F2C811)
 
 ## Project Overview
 
