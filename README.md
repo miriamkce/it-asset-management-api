@@ -20,6 +20,14 @@ The project demonstrates how operational data can be transformed into structured
 
 Two interactive Power BI dashboards were developed using synthetic demonstration data.
 
+### Download the Power BI Report
+
+[Download Power BI Report (.pbix)](./IT-Asset-Management.pbix)
+
+Open the report in Power BI Desktop to explore the interactive dashboards, DAX measures, data model and visualizations.
+
+Refreshing the data requires configuring the local data source.
+
 ### Asset Overview & Financial Analytics
 
 This dashboard provides a centralized overview of:
